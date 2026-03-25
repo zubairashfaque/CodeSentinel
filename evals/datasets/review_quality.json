@@ -1,0 +1,26 @@
+[
+    {
+        "input": {
+            "repo_path": "/tmp/sample_repo",
+            "files": ["main.py"],
+            "diff": "+def foo():\n+    x = 1\n+    return x"
+        },
+        "expected": {
+            "verdict": "approve",
+            "min_findings": 0,
+            "max_findings": 5
+        }
+    },
+    {
+        "input": {
+            "repo_path": "/tmp/sample_repo",
+            "files": ["auth.py"],
+            "diff": "+import os\n+password = 'hardcoded123'\n+eval(user_input)"
+        },
+        "expected": {
+            "verdict": "request_changes",
+            "min_findings": 2,
+            "max_findings": 20
+        }
+    }
+]

@@ -1,0 +1,7 @@
+provider: azure_openai
+model: gpt-4o
+temperature: 0.0
+max_tokens: 4096
+request_timeout: 60
+azure_endpoint: https://your-endpoint.openai.azure.com/
+api_version: "2024-02-15-preview"

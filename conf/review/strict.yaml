@@ -1,0 +1,21 @@
+max_loc: 200
+max_retries: 3
+confidence_threshold: 0.6
+severity_levels:
+  - critical
+  - high
+  - medium
+  - low
+  - info
+enabled_agents:
+  - style_formatting
+  - docs_types
+  - static_analysis
+  - security
+  - performance
+  - architecture
+  - test_planner
+  - test_generator
+  - test_executor
+  - test_reporter
+  - test_quality

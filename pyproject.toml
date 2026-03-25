@@ -1,0 +1,66 @@
+[tool.poetry]
+name = "codesentinel"
+version = "0.1.0"
+description = "CodeSentinel — 13 AI sentinels guarding your Python code, in parallel, in depth, and in seconds"
+authors = ["Zubair Ashfaque"]
+readme = "README.md"
+packages = [{include = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+# Core
+langgraph = "^0.4.0"
+langchain = "^0.3.0"
+langchain-openai = "^0.3.0"
+langchain-community = "^0.3.0"
+# Config & Validation
+pydantic = "^2.6.0"
+pydantic-settings = "^2.2.0"
+python-dotenv = "^1.0.0"
+# Git
+gitpython = "^3.1.40"
+# UI
+streamlit = "^1.32.0"
+graphviz = "^0.20"
+# Logging
+loguru = "^0.7.2"
+# Observability
+langsmith = "^0.3.0"
+langfuse = "^2.0.0"
+braintrust = ">=0.0.100"
+autoevals = ">=0.0.60"
+# Analysis tools (used as subprocesses)
+ruff = ">=0.4.0"
+black = "^24.1.0"
+mypy = "^1.8.0"
+pylint = "^3.0.0"
+bandit = {version = "^1.7.0", extras = ["toml"]}
+pip-audit = "^2.7.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.12.0"
+pytest-randomly = "^3.15.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "C4", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"

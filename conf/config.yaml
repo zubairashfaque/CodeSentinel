@@ -1,0 +1,7 @@
+defaults:
+  - llm: openai
+  - review: default
+
+app_name: codesentinel
+log_level: INFO
+output_dir: output

@@ -1,0 +1,18 @@
+[
+    {
+        "code": "password = 'secret123'",
+        "expected_findings": [
+            {"category": "hardcoded-password", "severity": "high"}
+        ]
+    },
+    {
+        "code": "def very_long_function():\n    pass",
+        "expected_findings": []
+    },
+    {
+        "code": "eval(user_input)",
+        "expected_findings": [
+            {"category": "eval-usage", "severity": "high"}
+        ]
+    }
+]
